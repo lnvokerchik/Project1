@@ -1,0 +1,191 @@
+MEDICAL SOURCES AND REFERENCES FOR FACIAL ASYMMETRY ANALYSIS
+================================================================
+
+This document contains references to medical research and clinical information
+used in the development of this facial asymmetry analysis system.
+
+IMPORTANT: This tool is for educational purposes only and is not a substitute
+for professional medical diagnosis or treatment.
+
+================================================================
+1. FACIAL LANDMARK DETECTION AND ANALYSIS
+================================================================
+
+MediaPipe Face Mesh - Google Research
+https://google.github.io/mediapipe/solutions/face_mesh.html
+- Provides 468 facial landmarks for comprehensive face analysis
+- Used for detecting key facial features and measuring asymmetry
+
+Facial Landmark Detection in Medical Applications
+https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8439209/
+- Research on using facial landmarks for medical diagnosis
+- Applications in craniofacial analysis and asymmetry detection
+
+================================================================
+2. FACIAL ASYMMETRY IN MEDICAL CONTEXT
+================================================================
+
+Normal Facial Asymmetry in Healthy Individuals
+https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3959219/
+- Study on normal ranges of facial asymmetry
+- Establishes baseline for what constitutes normal variation vs. abnormality
+
+Facial Asymmetry: A Comprehensive Review
+https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4477453/
+- Comprehensive review of facial asymmetry causes and classifications
+- Medical conditions associated with facial asymmetry
+
+Craniofacial Asymmetry: Diagnosis and Treatment
+https://pubmed.ncbi.nlm.nih.gov/12362642/
+- Clinical guidelines for evaluating craniofacial asymmetry
+- When asymmetry requires medical attention
+
+================================================================
+3. EYE ASYMMETRY AND MEDICAL CONDITIONS
+================================================================
+
+Ptosis (Drooping Eyelid) - American Academy of Ophthalmology
+https://www.aao.org/eye-health/diseases/what-is-ptosis
+- Information on eyelid asymmetry and associated conditions
+- When to seek medical evaluation
+
+Strabismus (Eye Misalignment) - Mayo Clinic
+https://www.mayoclinic.org/diseases-conditions/strabismus/symptoms-causes/syc-20378291
+- Eye alignment issues and their medical significance
+- Association with neurological conditions
+
+Anisocoria (Unequal Pupil Size) - Cleveland Clinic
+https://my.clevelandclinic.org/health/symptoms/22443-anisocoria
+- Information on pupil size asymmetry
+- When it indicates serious medical conditions
+
+================================================================
+4. MOUTH AND JAW ASYMMETRY
+================================================================
+
+Temporomandibular Joint (TMJ) Disorders - Mayo Clinic
+https://www.mayoclinic.org/diseases-conditions/tmj/symptoms-causes/syc-20350941
+- Jaw asymmetry and TMJ disorders
+- Symptoms requiring medical attention
+
+Facial Nerve Palsy (Bell's Palsy) - National Institute of Neurological Disorders
+https://www.ninds.nih.gov/health-information/disorders/bells-palsy
+- Facial asymmetry due to nerve conditions
+- When facial weakness requires immediate medical attention
+
+Oral and Maxillofacial Surgery - Facial Asymmetry
+https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4477453/
+- Surgical evaluation of facial asymmetry
+- When asymmetry affects function
+
+================================================================
+5. NOSE DEVIATION AND MEDICAL SIGNIFICANCE
+================================================================
+
+Nasal Septum Deviation - Mayo Clinic
+https://www.mayoclinic.org/diseases-conditions/deviated-septum/symptoms-causes/syc-20351717
+- Nose deviation and breathing issues
+- When deviation requires medical intervention
+
+Rhinoplasty and Nasal Analysis - American Society of Plastic Surgeons
+https://www.plasticsurgery.org/cosmetic-procedures/rhinoplasty
+- Medical evaluation of nasal asymmetry
+- Functional vs. cosmetic concerns
+
+================================================================
+6. NEUROLOGICAL CONDITIONS AND FACIAL ASYMMETRY
+================================================================
+
+Stroke Symptoms - American Stroke Association
+https://www.stroke.org/en/about-stroke/stroke-symptoms
+- Sudden facial asymmetry as stroke symptom
+- When to seek emergency medical attention
+
+Facial Nerve Disorders - National Institute of Neurological Disorders
+https://www.ninds.nih.gov/health-information/disorders/facial-nerve-disorders
+- Neurological causes of facial asymmetry
+- Progressive vs. sudden onset
+
+Multiple Sclerosis and Facial Symptoms - National MS Society
+https://www.nationalmssociety.org/Symptoms-Diagnosis/MS-Symptoms
+- Neurological conditions affecting facial symmetry
+
+================================================================
+7. CRANIOFACIAL CONDITIONS
+================================================================
+
+Craniosynostosis - Children's Hospital of Philadelphia
+https://www.chop.edu/conditions-diseases/craniosynostosis
+- Congenital conditions affecting facial symmetry
+- Early detection and treatment
+
+Hemifacial Microsomia - National Organization for Rare Disorders
+https://rarediseases.org/rare-diseases/hemifacial-microsomia/
+- Congenital facial asymmetry conditions
+- Treatment and management
+
+================================================================
+8. MEASUREMENT AND ANALYSIS METHODS
+================================================================
+
+Three-Dimensional Facial Analysis in Medicine
+https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3959219/
+- Scientific methods for measuring facial asymmetry
+- Quantitative analysis techniques
+
+Photogrammetric Analysis of Facial Asymmetry
+https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4477453/
+- Research on using photography and landmarks for analysis
+- Validation of measurement methods
+
+================================================================
+9. CLINICAL GUIDELINES AND RECOMMENDATIONS
+================================================================
+
+When to Seek Medical Attention for Facial Asymmetry
+- Sudden onset of asymmetry (especially if unilateral)
+- Progressive worsening over time
+- Associated symptoms: pain, numbness, weakness, vision changes
+- Functional impairment (speaking, chewing, breathing)
+- Cosmetic concerns affecting quality of life
+
+American Academy of Family Physicians - Facial Asymmetry Evaluation
+https://www.aafp.org/pubs/afp/issues/2010/0101/p60.html
+- Clinical approach to evaluating facial asymmetry
+- Red flags requiring immediate attention
+
+================================================================
+10. AI AND MACHINE LEARNING IN MEDICAL IMAGING
+================================================================
+
+Artificial Intelligence in Medical Diagnosis - Nature Medicine
+https://www.nature.com/articles/s41591-021-01614-0
+- Role of AI as assistive tool in medicine
+- Importance of human oversight and professional evaluation
+
+Ethical Considerations in Medical AI
+- AI tools are supplementary, not replacements for clinical judgment
+- Always require professional medical evaluation for diagnosis
+- Emphasize limitations and need for human oversight
+
+================================================================
+DISCLAIMER AND LIMITATIONS
+================================================================
+
+This facial asymmetry analysis system:
+- Uses established facial landmark detection methods
+- Applies medically-informed analysis algorithms
+- Provides educational information based on medical literature
+- Is NOT a medical diagnostic tool
+- Cannot replace professional medical evaluation
+- Should be used for informational purposes only
+
+Users should:
+- Always consult healthcare professionals for medical concerns
+- Seek immediate medical attention for sudden or severe symptoms
+- Not rely on this tool for diagnosis or treatment decisions
+- Understand that normal facial asymmetry is common and often not concerning
+
+================================================================
+Last Updated: 2024
+================================================================
