@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facial Asymmetry Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e14;
+            --bg-secondary: #111820;
+            --bg-tertiary: #1a2332;
+            --bg-card: linear-gradient(145deg, #141c28 0%, #0d1219 100%);
+            --accent-primary: #00d4aa;
+            --accent-secondary: #00a8ff;
+            --accent-warning: #ffaa00;
+            --accent-danger: #ff4757;
+            --accent-success: #00d4aa;
+            --text-primary: #e8eef5;
+            --text-secondary: #8b9bb4;
+            --text-muted: #4a5568;
+            --border-color: rgba(0, 212, 170, 0.15);
+            --glow-primary: rgba(0, 212, 170, 0.3);
+            --glow-secondary: rgba(0, 168, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(0, 212, 170, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0, 168, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0, 212, 170, 0.03) 0%, transparent 70%);
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(10, 14, 20, 0.9);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 20px var(--glow-primary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .badge {
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Disclaimer banner */
+        .disclaimer-banner {
+            background: linear-gradient(135deg, rgba(255, 170, 0, 0.1) 0%, rgba(255, 71, 87, 0.1) 100%);
+            border: 1px solid rgba(255, 170, 0, 0.3);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .disclaimer-icon {
+            font-size: 1.5rem;
+        }
+
+        .disclaimer-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .disclaimer-text strong {
+            color: var(--accent-warning);
+        }
+
+        /* Grid layout */
+        .analyzer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .analyzer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Card styles */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-title-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 212, 170, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Camera section */
+        .camera-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        #video, #canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #video {
+            transform: scaleX(-1);
+        }
+
+        .camera-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .face-guide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 320px;
+            border: 2px dashed rgba(0, 212, 170, 0.4);
+            border-radius: 50% 50% 45% 45%;
+            opacity: 0.6;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .guide-text {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.875rem 1.5rem;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #00b894 100%);
+            color: var(--bg-primary);
+            box-shadow: 0 4px 20px var(--glow-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px var(--glow-primary);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 170, 0.1);
+            border-color: var(--accent-primary);
+        }
+
+        .btn-danger {
+            background: rgba(255, 71, 87, 0.2);
+            color: var(--accent-danger);
+            border: 1px solid var(--accent-danger);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Results section */
+        .results-container {
+            display: none;
+        }
+
+        .results-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Status indicators */
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-normal {
+            background: rgba(0, 212, 170, 0.15);
+            color: var(--accent-success);
+        }
+
+        .status-mild {
+            background: rgba(0, 168, 255, 0.15);
+            color: var(--accent-secondary);
+        }
+
+        .status-moderate {
+            background: rgba(255, 170, 0, 0.15);
+            color: var(--accent-warning);
+        }
+
+        .status-severe {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--accent-danger);
+        }
+
+        /* Overall score display */
+        .score-display {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-value {
+            font-size: 4rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Region breakdown */
+        .region-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .region-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .region-item:hover {
+            background: rgba(0, 212, 170, 0.05);
+        }
+
+        .region-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .region-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(0, 212, 170, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .region-name {
+            font-weight: 500;
+        }
+
+        .region-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            flex: 1;
+            margin: 0 1rem;
+            max-width: 150px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--bg-primary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease-out;
+        }
+
+        .progress-fill.normal { background: var(--accent-success); }
+        .progress-fill.mild { background: var(--accent-secondary); }
+        .progress-fill.moderate { background: var(--accent-warning); }
+        .progress-fill.severe { background: var(--accent-danger); }
+
+        /* Recommendations section */
+        .recommendations-section {
+            margin-top: 2rem;
+        }
+
+        .recommendation-card {
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid var(--accent-primary);
+        }
+
+        .recommendation-card.warning {
+            border-left-color: var(--accent-warning);
+            background: rgba(255, 170, 0, 0.05);
+        }
+
+        .recommendation-card.urgent {
+            border-left-color: var(--accent-danger);
+            background: rgba(255, 71, 87, 0.05);
+        }
+
+        .rec-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .rec-content {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .rec-list {
+            list-style: none;
+            margin-top: 0.75rem;
+        }
+
+        .rec-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .rec-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+        }
+
+        /* Image comparison */
+        .image-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .comparison-image {
+            width: 100%;
+            border-radius: 10px;
+            background: var(--bg-tertiary);
+        }
+
+        .comparison-label {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Loading state */
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 20, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            border-radius: 12px;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--bg-tertiary);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            margin-top: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Upload area */
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-primary);
+            background: rgba(0, 212, 170, 0.05);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--accent-primary);
+            background: rgba(0, 212, 170, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-hint {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.25rem;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            background: rgba(0, 212, 170, 0.1);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Hidden elements */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Alert box */
+        .alert-urgent {
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.2) 0%, rgba(255, 71, 87, 0.05) 100%);
+            border: 1px solid var(--accent-danger);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            animation: pulseAlert 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseAlert {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 71, 87, 0); }
+        }
+
+        .alert-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-danger);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .alert-content {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Collapsible sections */
+        .collapsible-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .collapsible-header:hover {
+            background: rgba(0, 212, 170, 0.05);
+        }
+
+        .collapsible-content {
+            padding: 0 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .collapsible-content.expanded {
+            max-height: 2000px;
+            padding-bottom: 1rem;
+        }
+
+        .chevron {
+            transition: transform 0.3s ease;
+        }
+
+        .chevron.rotated {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="grid-overlay"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🔬</div>
+                <span class="logo-text">Facial Asymmetry Analyzer</span>
+            </div>
+            <span class="badge">AI-Powered Analysis</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="disclaimer-banner">
+            <span class="disclaimer-icon">⚠️</span>
+            <p class="disclaimer-text">
+                <strong>Medical Disclaimer:</strong> This tool is for educational and screening purposes only. 
+                It is NOT a substitute for professional medical diagnosis. Always consult qualified healthcare 
+                providers for medical concerns. If you experience sudden facial changes, seek immediate medical attention.
+            </p>
+        </div>
+
+        <div class="analyzer-grid">
+            <!-- Left Column: Camera/Upload -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-title-icon">📷</div>
+                        Capture Image
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="camera">📷 Camera</button>
+                        <button class="tab" data-tab="upload">📁 Upload</button>
+                    </div>
+
+                    <!-- Camera Tab -->
+                    <div id="camera-tab" class="tab-content">
+                        <div class="camera-container" id="camera-container">
+                            <video id="video" autoplay playsinline></video>
+                            <canvas id="canvas" class="hidden"></canvas>
+                            <div class="camera-overlay">
+                                <div class="face-guide"></div>
+                                <div class="guide-text">Position your face within the guide</div>
+                            </div>
+                            <div class="loading-overlay hidden" id="camera-loading">
+                                <div class="loading-spinner"></div>
+                                <div class="loading-text">Starting camera...</div>
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-primary" id="start-camera">
+                                <span>📷</span> Start Camera
+                            </button>
+                            <button class="btn btn-primary hidden" id="capture-btn">
+                                <span>📸</span> Capture & Analyze
+                            </button>
+                            <button class="btn btn-secondary hidden" id="stop-camera">
+                                <span>⏹️</span> Stop
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Upload Tab -->
+                    <div id="upload-tab" class="tab-content hidden">
+                        <div class="upload-area" id="upload-area">
+                            <div class="upload-icon">📁</div>
+                            <p class="upload-text">Drop an image here or click to upload</p>
+                            <p class="upload-hint">Supports JPG, PNG (max 10MB)</p>
+                        </div>
+                        <input type="file" id="file-input" accept="image/*">
+                        <div id="preview-container" class="hidden">
+                            <img id="preview-image" class="comparison-image" alt="Preview">
+                            <button class="btn btn-primary btn-full" id="analyze-upload">
+                                <span>🔍</span> Analyze Image
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tips -->
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-tertiary); border-radius: 10px;">
+                        <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem;">📌 Tips for Best Results</h4>
+                        <ul style="color: var(--text-secondary); font-size: 0.85rem; padding-left: 1.25rem;">
+                            <li>Use good, even lighting (avoid shadows on face)</li>
+                            <li>Face the camera directly with neutral expression</li>
+                            <li>Remove glasses if possible</li>
+                            <li>Keep hair away from face</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-title-icon">📊</div>
+                        Analysis Results
+                    </div>
+                    <span id="result-status" class="status-badge hidden">--</span>
+                </div>
+                <div class="card-body">
+                    <!-- Initial State -->
+                    <div id="initial-state" class="score-display">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🔬</div>
+                        <p style="color: var(--text-secondary);">
+                            Capture or upload an image to begin analysis
+                        </p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loading-state" class="hidden" style="text-align: center; padding: 3rem;">
+                        <div class="loading-spinner" style="margin: 0 auto;"></div>
+                        <p style="margin-top: 1.5rem; color: var(--text-secondary);">
+                            Analyzing facial landmarks and symmetry...
+                        </p>
+                    </div>
+
+                    <!-- Results State -->
+                    <div id="results-state" class="results-container">
+                        <!-- Urgent Alert (if needed) -->
+                        <div id="urgent-alert" class="alert-urgent hidden">
+                            <div class="alert-header">
+                                <span>🚨</span> Attention Required
+                            </div>
+                            <div class="alert-content" id="urgent-content"></div>
+                        </div>
+
+                        <!-- Annotated Image -->
+                        <div id="annotated-container" style="margin-bottom: 1.5rem;">
+                            <img id="annotated-image" class="comparison-image" style="width: 100%;" alt="Analysis">
+                            <p class="comparison-label">Facial landmarks detected</p>
+                        </div>
+
+                        <!-- Overall Score -->
+                        <div class="score-display">
+                            <div class="score-value" id="overall-score">--</div>
+                            <div class="score-label">Overall Asymmetry</div>
+                            <span id="overall-status" class="status-badge" style="margin-top: 0.75rem;">--</span>
+                        </div>
+
+                        <!-- Region Breakdown -->
+                        <div class="collapsible-header" onclick="toggleCollapsible('regions')">
+                            <span style="font-weight: 600;">📍 Regional Analysis</span>
+                            <span class="chevron" id="regions-chevron">▼</span>
+                        </div>
+                        <div class="collapsible-content expanded" id="regions-content">
+                            <div class="region-list" id="region-list">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- AI Recommendations -->
+                        <div class="recommendations-section">
+                            <div class="collapsible-header" onclick="toggleCollapsible('recommendations')">
+                                <span style="font-weight: 600;">🤖 AI Recommendations</span>
+                                <span class="chevron" id="recommendations-chevron">▼</span>
+                            </div>
+                            <div class="collapsible-content expanded" id="recommendations-content">
+                                <div id="recommendations-list">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Items -->
+                        <div class="collapsible-header" onclick="toggleCollapsible('actions')">
+                            <span style="font-weight: 600;">✅ Action Items</span>
+                            <span class="chevron" id="actions-chevron">▼</span>
+                        </div>
+                        <div class="collapsible-content" id="actions-content">
+                            <ul class="rec-list" id="action-list">
+                                <!-- Populated by JavaScript -->
+                            </ul>
+                        </div>
+
+                        <!-- Warning Signs -->
+                        <div class="collapsible-header" onclick="toggleCollapsible('warnings')">
+                            <span style="font-weight: 600;">⚠️ When to Seek Help</span>
+                            <span class="chevron" id="warnings-chevron">▼</span>
+                        </div>
+                        <div class="collapsible-content" id="warnings-content">
+                            <ul class="rec-list" id="warning-list">
+                                <!-- Populated by JavaScript -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>
+            Based on peer-reviewed medical research | 
+            <a href="/references" target="_blank">View Scientific References</a>
+        </p>
+        <p style="margin-top: 0.5rem;">
+            This tool is for educational purposes only. Not a medical device.
+        </p>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const startCameraBtn = document.getElementById('start-camera');
+        const stopCameraBtn = document.getElementById('stop-camera');
+        const captureBtn = document.getElementById('capture-btn');
+        const cameraLoading = document.getElementById('camera-loading');
+        const fileInput = document.getElementById('file-input');
+        const uploadArea = document.getElementById('upload-area');
+        const previewContainer = document.getElementById('preview-container');
+        const previewImage = document.getElementById('preview-image');
+        const analyzeUploadBtn = document.getElementById('analyze-upload');
+
+        // State
+        let stream = null;
+        let currentTab = 'camera';
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                currentTab = tab.dataset.tab;
+                document.getElementById('camera-tab').classList.toggle('hidden', currentTab !== 'camera');
+                document.getElementById('upload-tab').classList.toggle('hidden', currentTab !== 'upload');
+                
+                if (currentTab !== 'camera' && stream) {
+                    stopCamera();
+                }
+            });
+        });
+
+        // Camera functions
+        async function startCamera() {
+            try {
+                cameraLoading.classList.remove('hidden');
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        facingMode: 'user',
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    } 
+                });
+                video.srcObject = stream;
+                video.classList.remove('hidden');
+                canvas.classList.add('hidden');
+                
+                startCameraBtn.classList.add('hidden');
+                stopCameraBtn.classList.remove('hidden');
+                captureBtn.classList.remove('hidden');
+                cameraLoading.classList.add('hidden');
+            } catch (err) {
+                console.error('Camera error:', err);
+                cameraLoading.classList.add('hidden');
+                alert('Could not access camera. Please check permissions.');
+            }
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            video.srcObject = null;
+            startCameraBtn.classList.remove('hidden');
+            stopCameraBtn.classList.add('hidden');
+            captureBtn.classList.add('hidden');
+        }
+
+        async function captureAndAnalyze() {
+            const ctx = canvas.getContext('2d');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            
+            // Flip horizontally to match video mirror
+            ctx.translate(canvas.width, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(video, 0, 0);
+            
+            const imageData = canvas.toDataURL('image/jpeg', 0.9);
+            await analyzeImage(imageData);
+        }
+
+        // Upload functions
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) handleFileSelect(file);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) handleFileSelect(e.target.files[0]);
+        });
+
+        function handleFileSelect(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please select an image file');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImage.src = e.target.result;
+                previewContainer.classList.remove('hidden');
+                uploadArea.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Analysis function
+        async function analyzeImage(imageData) {
+            showLoading();
+            
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ image: imageData })
+                });
+                
+                const result = await response.json();
+                
+                if (result.error) {
+                    alert(result.message || result.error);
+                    showInitial();
+                    return;
+                }
+                
+                displayResults(result);
+            } catch (error) {
+                console.error('Analysis error:', error);
+                alert('Analysis failed. Please try again.');
+                showInitial();
+            }
+        }
+
+        // Display functions
+        function showLoading() {
+            document.getElementById('initial-state').classList.add('hidden');
+            document.getElementById('loading-state').classList.remove('hidden');
+            document.getElementById('results-state').classList.remove('active');
+        }
+
+        function showInitial() {
+            document.getElementById('initial-state').classList.remove('hidden');
+            document.getElementById('loading-state').classList.add('hidden');
+            document.getElementById('results-state').classList.remove('active');
+        }
+
+        function displayResults(result) {
+            document.getElementById('loading-state').classList.add('hidden');
+            document.getElementById('initial-state').classList.add('hidden');
+            document.getElementById('results-state').classList.add('active');
+            
+            // Annotated image
+            document.getElementById('annotated-image').src = result.annotated_image;
+            
+            // Overall score
+            const score = result.analysis.overall_asymmetry_percent;
+            const level = result.analysis.overall_level;
+            document.getElementById('overall-score').textContent = score.toFixed(1) + '%';
+            
+            const statusBadge = document.getElementById('overall-status');
+            statusBadge.textContent = level.toUpperCase();
+            statusBadge.className = 'status-badge status-' + level;
+            
+            document.getElementById('result-status').textContent = level.toUpperCase();
+            document.getElementById('result-status').className = 'status-badge status-' + level;
+            document.getElementById('result-status').classList.remove('hidden');
+            
+            // Urgent alert
+            const urgentAlert = document.getElementById('urgent-alert');
+            if (result.analysis.requires_urgent_attention) {
+                urgentAlert.classList.remove('hidden');
+                document.getElementById('urgent-content').textContent = 
+                    'Significant asymmetry patterns detected. If these changes are sudden onset, ' +
+                    'please use the FAST assessment (Face-Arms-Speech-Time) and consider seeking ' +
+                    'immediate medical attention.';
+            } else {
+                urgentAlert.classList.add('hidden');
+            }
+            
+            // Region breakdown
+            const regionList = document.getElementById('region-list');
+            regionList.innerHTML = '';
+            
+            const regions = result.analysis.regions;
+            const regionIcons = {
+                eyes: '👁️', eyebrows: '🤨', nose: '👃', 
+                mouth: '👄', jaw: '🦴', cheeks: '😊'
+            };
+            
+            for (const [name, data] of Object.entries(regions)) {
+                const item = document.createElement('div');
+                item.className = 'region-item';
+                item.innerHTML = `
+                    <div class="region-info">
+                        <div class="region-icon">${regionIcons[name] || '📍'}</div>
+                        <span class="region-name">${name.charAt(0).toUpperCase() + name.slice(1)}</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill ${data.level}" style="width: ${Math.min(data.asymmetry_percent * 5, 100)}%"></div>
+                        </div>
+                    </div>
+                    <span class="region-value">${data.asymmetry_percent.toFixed(1)}%</span>
+                    <span class="status-badge status-${data.level}">${data.level}</span>
+                `;
+                regionList.appendChild(item);
+            }
+            
+            // Recommendations
+            const recList = document.getElementById('recommendations-list');
+            recList.innerHTML = '';
+            
+            const rec = result.recommendations;
+            
+            // Summary card
+            const summaryCard = document.createElement('div');
+            summaryCard.className = 'recommendation-card';
+            summaryCard.innerHTML = `
+                <div class="rec-header">📋 Summary</div>
+                <div class="rec-content">${rec.summary}</div>
+            `;
+            recList.appendChild(summaryCard);
+            
+            // Risk assessment
+            const riskCard = document.createElement('div');
+            riskCard.className = 'recommendation-card ' + 
+                (rec.risk_assessment.includes('HIGH') ? 'urgent' : 
+                 rec.risk_assessment.includes('ELEVATED') || rec.risk_assessment.includes('MODERATE') ? 'warning' : '');
+            riskCard.innerHTML = `
+                <div class="rec-header">⚠️ Risk Assessment</div>
+                <div class="rec-content">${rec.risk_assessment}</div>
+            `;
+            recList.appendChild(riskCard);
+            
+            // Lifestyle recommendations
+            if (rec.lifestyle_recommendations && rec.lifestyle_recommendations.length > 0) {
+                const lifestyleCard = document.createElement('div');
+                lifestyleCard.className = 'recommendation-card';
+                lifestyleCard.innerHTML = `
+                    <div class="rec-header">🏃 Lifestyle Recommendations</div>
+                    <ul class="rec-list">
+                        ${rec.lifestyle_recommendations.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                `;
+                recList.appendChild(lifestyleCard);
+            }
+            
+            // Action items
+            const actionList = document.getElementById('action-list');
+            actionList.innerHTML = rec.action_items.map(item => `<li>${item}</li>`).join('');
+            
+            // Warning signs
+            const warningList = document.getElementById('warning-list');
+            warningList.innerHTML = rec.warning_signs.map(item => `<li>${item}</li>`).join('');
+            
+            // Follow-up timeline
+            const timelineCard = document.createElement('div');
+            timelineCard.className = 'recommendation-card';
+            timelineCard.innerHTML = `
+                <div class="rec-header">📅 Follow-up Timeline</div>
+                <div class="rec-content">${rec.follow_up_timeline}</div>
+            `;
+            recList.appendChild(timelineCard);
+        }
+
+        // Collapsible sections
+        function toggleCollapsible(section) {
+            const content = document.getElementById(section + '-content');
+            const chevron = document.getElementById(section + '-chevron');
+            
+            content.classList.toggle('expanded');
+            chevron.classList.toggle('rotated');
+        }
+
+        // Event listeners
+        startCameraBtn.addEventListener('click', startCamera);
+        stopCameraBtn.addEventListener('click', stopCamera);
+        captureBtn.addEventListener('click', captureAndAnalyze);
+        analyzeUploadBtn.addEventListener('click', () => {
+            analyzeImage(previewImage.src);
+        });
+    </script>
+</body>
+</html>

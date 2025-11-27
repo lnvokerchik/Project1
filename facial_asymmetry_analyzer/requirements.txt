@@ -1,0 +1,27 @@
+# Facial Asymmetry Analyzer - Requirements
+# Core dependencies
+
+# Computer Vision & Face Detection
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Web Interface
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Image Processing
+Pillow>=10.0.0
+
+# AI/ML for Analysis
+scikit-learn>=1.3.0
+
+# Data handling
+pandas>=2.0.0
+
+# For enhanced AI recommendations (optional - uses OpenAI API)
+openai>=1.0.0
+
+# Utilities
+python-dotenv>=1.0.0
