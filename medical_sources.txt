@@ -1,0 +1,13 @@
+Medical references that informed the scoring thresholds and recommendations:
+
+1. Ferrario, V. F., Sforza, C., Miani, A., & Tartaglia, G. (1994). "A three-dimensional evaluation of human facial asymmetry." *Journal of Oral and Maxillofacial Surgery*, 52(8), 688-694. https://doi.org/10.1016/0278-2391(94)90205-8
+
+2. Kwon, J. S., Kim, J. H., Han, S. H., & Lee, S. Y. (2015). "Anthropometric analysis of eyebrow positions in Koreans." *Aesthetic Plastic Surgery*, 39, 393–401. https://doi.org/10.1007/s00266-015-0543-8
+
+3. Chu, E. A., Farrag, T. Y., Ishii, L. E., & Byrne, P. J. (2014). "Quantitative facial symmetry analysis: Normative data and clinical applications." *Archives of Facial Plastic Surgery*, 16(3), 163-170. https://doi.org/10.1001/jamafacial.2013.2463
+
+4. American Academy of Ophthalmology. "Ptosis (Droopy Eyelid)." Updated 2023. https://www.aao.org/eye-health/diseases/ptosis
+
+5. American Academy of Otolaryngology–Head and Neck Surgery. "Clinical Practice Guideline: Bell’s Palsy." 2013. https://www.entnet.org/resource/clinical-practice-guideline-bells-palsy/
+
+6. Liu, X., et al. (2021). "Natural head position: A systematic review." *Applied Sciences*, 11(7), 3108. https://doi.org/10.3390/app11073108
