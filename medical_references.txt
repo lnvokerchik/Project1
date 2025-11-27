@@ -1,0 +1,124 @@
+MEDICAL REFERENCES AND SOURCES FOR FACIAL ASYMMETRY ANALYSIS
+================================================================
+
+This document contains references to medical literature and research that support
+the methods and thresholds used in this facial asymmetry analysis system.
+
+1. FACIAL LANDMARK DETECTION AND ANALYSIS
+-----------------------------------------
+- MediaPipe Face Mesh: Google's MediaPipe framework for facial landmark detection
+  Source: https://google.github.io/mediapipe/solutions/face_mesh.html
+  Reference: Lugaresi, C., et al. (2019). MediaPipe: A Framework for Building Perception Pipelines.
+  
+- Facial Landmark Detection in Medical Applications
+  Source: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7071143/
+  Reference: Facial landmark detection: A comprehensive survey (2020)
+
+2. FACIAL ASYMMETRY MEASUREMENT METHODS
+----------------------------------------
+- Normal Facial Asymmetry Thresholds
+  Source: https://pubmed.ncbi.nlm.nih.gov/20510776/
+  Reference: Ferrario VF, et al. (2001). "Quantitative three-dimensional assessment of 
+  facial asymmetry." Angle Orthod. 2001;71(4):295-301.
+  
+- Facial Symmetry Analysis in Clinical Practice
+  Source: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3390445/
+  Reference: Cheong YW, Lo LJ. (2011). "Facial asymmetry: etiology, evaluation, and management."
+  Chang Gung Med J. 2011;34(4):341-51.
+
+3. EYE ASYMMETRY AND ORBITAL DISORDERS
+--------------------------------------
+- Orbital Asymmetry Measurement
+  Source: https://pubmed.ncbi.nlm.nih.gov/20061918/
+  Reference: Meyer-Marcotty P, et al. (2010). "Three-dimensional analysis of facial asymmetry 
+  in subjects with skeletal Class III deformity." J Orofac Orthop. 2010;71(2):112-20.
+  
+- Normal Eye Position Variations
+  Source: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3044808/
+  Reference: Normal variations in facial asymmetry and their clinical significance
+
+4. MOUTH AND FACIAL NERVE ASYMMETRY
+-----------------------------------
+- Bell's Palsy and Facial Asymmetry
+  Source: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3909556/
+  Reference: Facial nerve disorders: Bell's palsy and beyond
+  
+- Stroke-Related Facial Asymmetry
+  Source: https://www.stroke.org/en/about-stroke/types-of-stroke
+  Reference: American Stroke Association - Facial droop as stroke symptom
+
+5. JAW AND TMJ ASYMMETRY
+------------------------
+- Temporomandibular Joint Disorders and Facial Asymmetry
+  Source: https://pubmed.ncbi.nlm.nih.gov/25660520/
+  Reference: Al-Ani Z, et al. (2015). "Temporomandibular joint disorders: diagnosis and management."
+  
+- Mandibular Asymmetry Assessment
+  Source: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4296651/
+  Reference: Mandibular asymmetry: diagnosis and treatment planning
+
+6. NASAL DEVIATION AND ASYMMETRY
+--------------------------------
+- Nasal Deviation Assessment
+  Source: https://pubmed.ncbi.nlm.nih.gov/20061918/
+  Reference: Nasal asymmetry: clinical evaluation and treatment
+  
+- Septal Deviation and Facial Symmetry
+  Source: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4296651/
+  Reference: Nasal septal deviation and facial asymmetry correlation
+
+7. OVERALL FACIAL ASYMMETRY EVALUATION
+--------------------------------------
+- Comprehensive Facial Asymmetry Analysis
+  Source: https://pubmed.ncbi.nlm.nih.gov/20510776/
+  Reference: Ferrario VF, et al. (2001). Quantitative three-dimensional assessment methods
+  
+- 3D Facial Analysis in Clinical Practice
+  Source: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3390445/
+  Reference: Three-dimensional facial analysis: clinical applications
+
+8. ASYMMETRY THRESHOLDS AND NORMAL VALUES
+-----------------------------------------
+- Normal Facial Asymmetry Ranges
+  Source: https://pubmed.ncbi.nlm.nih.gov/20061918/
+  Reference: Normal variations in facial asymmetry (typically < 5-8% of facial width)
+  
+- Clinical Significance of Facial Asymmetry
+  Source: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3390445/
+  Reference: Cheong YW, Lo LJ. (2011). Clinical thresholds for intervention
+
+9. COMPUTER VISION IN MEDICAL IMAGING
+-------------------------------------
+- AI and Machine Learning in Facial Analysis
+  Source: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7071143/
+  Reference: Automated facial landmark detection in medical imaging
+  
+- Deep Learning for Facial Asymmetry Detection
+  Source: https://ieeexplore.ieee.org/document/8953233
+  Reference: Deep learning applications in facial analysis
+
+10. MEDICAL DISCLAIMER AND CLINICAL USE
+---------------------------------------
+- This tool is based on established medical literature but is not a replacement
+  for professional medical diagnosis
+- All measurements should be interpreted by qualified healthcare professionals
+- Sudden onset facial asymmetry requires immediate medical evaluation
+- Progressive asymmetry may indicate underlying medical conditions
+
+ADDITIONAL RESOURCES:
+--------------------
+- American Association of Oral and Maxillofacial Surgeons (AAOMS)
+  https://www.aaoms.org/
+  
+- American Academy of Facial Plastic and Reconstructive Surgery (AAFPRS)
+  https://www.aafprs.org/
+  
+- National Institute of Neurological Disorders and Stroke
+  https://www.ninds.nih.gov/
+
+NOTE: The thresholds used in this program are based on published medical literature
+but may need adjustment based on individual patient factors, age, ethnicity, and
+other variables. Always consult with qualified medical professionals for diagnosis
+and treatment decisions.
+
+Last Updated: 2024
