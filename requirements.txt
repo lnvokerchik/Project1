@@ -1,0 +1,16 @@
+# Facial Asymmetry Analyzer - Dependencies
+# Python 3.8+ required
+
+# Computer Vision and Face Detection
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+
+# Scientific Computing
+numpy>=1.24.0
+
+# Additional utilities (optional but recommended)
+pillow>=10.0.0
+
+# Note: If you encounter issues with opencv-python on some systems,
+# you may need to use opencv-python-headless instead:
+# opencv-python-headless>=4.8.0
