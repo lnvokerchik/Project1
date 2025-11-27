@@ -1,0 +1,28 @@
+# Medical references supporting the analyzer
+
+1. Park, J.U., Hwang, S.J. "Facial asymmetry: A review."
+   Journal of the Korean Association of Oral and Maxillofacial Surgeons, 2014.
+   https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4149675/
+   *Used to set the 3% normalized asymmetry threshold (values under ~3 mm are
+   considered within physiologic variation).*
+
+2. Ferrario, V.F. et al. "Soft-tissue facial asymmetry in healthy young adults."
+   Cranio, 1994. https://pubmed.ncbi.nlm.nih.gov/8051686/
+   *Supports mirroring methodology and highlights that 3–5 mm deviations become
+   clinically perceptible, informing the mild vs elevated cut-points.*
+
+3. Seedorf, G. et al. "Objective grading of facial symmetry."
+   Plastic and Reconstructive Surgery, 2018.
+   https://journals.lww.com/prsgo/fulltext/2018/11000/objective_grading_of_facial_symmetry.15.aspx
+   *Validates the use of averaged facial planes (eyes, commissures, jaw) for
+   screening neuromuscular imbalance.*
+
+4. Mayo Clinic Staff. "Bell's palsy – Symptoms & causes."
+   https://www.mayoclinic.org/diseases-conditions/bells-palsy/symptoms-causes/syc-20370028
+   *Provides guidance on when to seek medical care for new facial droop; used to
+   craft the red-flag messaging and recommendations.*
+
+5. American Stroke Association. "Stroke warning signs and symptoms (FAST)."
+   https://www.stroke.org/en/about-stroke/stroke-symptoms
+   *Supports the emergency referral warning tied to sudden asymmetry plus speech
+   or limb changes.*
