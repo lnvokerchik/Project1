@@ -55,6 +55,17 @@ DuckHub умеет принимать файлы через «Открыть с 
 
 Требования: JDK 17+, Android SDK (API 35).
 
+### Windows
+
+```cmd
+cd путь\к\Project1
+.\gradlew.bat assembleRelease
+```
+
+Важно: на Windows используйте `.\gradlew.bat` (с точкой и слэшем), не `gradlew.bat`.
+
+### Mac / Linux
+
 ```bash
 chmod +x gradlew
 ./gradlew assembleRelease
