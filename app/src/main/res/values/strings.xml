@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DuckHub</string>
+    <string name="hub_title">🦆 DuckHub</string>
+    <string name="hub_subtitle">Хаб резиновых уток</string>
+    <string name="file_imported">Файл загружен в DuckHub!</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="duck_yellow">#FFD54F</color>
+    <color name="duck_orange">#FF9800</color>
+    <color name="pond_blue">#0288D1</color>
+    <color name="pond_dark">#01579B</color>
+    <color name="hub_background">#FFF8E1</color>
+</resources>
