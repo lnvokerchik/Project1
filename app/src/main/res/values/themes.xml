@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DuckHub" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/pond_dark</item>
+        <item name="android:navigationBarColor">@color/pond_dark</item>
+    </style>
+</resources>
